@@ -37,6 +37,7 @@ class VectorStore:
     def add(self, vector_id, vector , metadata = None, save = True):
 
         if vector_id in self.vectors:
+            print("Id already exists, nothing was added to the store")
             return
 
         vector = np.asarray(vector, dtype = np.float64)
