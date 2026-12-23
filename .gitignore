@@ -1,3 +1,5 @@
 Vector_database
 test.py
 test_data.json
+__pycache__/
+*.pyc
