@@ -12,18 +12,23 @@ class distance_stategies:
         if not np.all(np.isfinite(a)) and np.all(np.isfinite(b)):
             raise ValueError("Invalid values")
 
-    def euclidean_distance(self, a, b):
-        self.validity_check(a,b)
-
+    def euclidean_distance(self, a_1, b_1):
+        self.validity_check(a_1,b_1)
+        a= np.asarray(a_1, dtype=np.float64)
+        b= np.asarray(b_1,dtype=np.float64)
         return np.linalg.norm(a-b)
 
-    def dot_product(self, a, b):
-        self.validity_check(a,b)
-
+    def dot_product(self, a_1, b_1):
+        self.validity_check(a_1,b_1)
+        a= np.asarray(a_1, dtype=np.float64)
+        b= np.asarray(b_1,dtype=np.float64)
         return a @ b
 
-    def cosine_similarity(self, a, b):
-        self.validity_check(a,b)
+    def cosine_similarity(self, a_1, b_1):
+        self.validity_check(a_1,b_1)
+
+        a= np.asarray(a_1, dtype=np.float64)
+        b= np.asarray(b_1,dtype=np.float64)
 
         norm_a = np.linalg.norm(a)
         norm_b = np.linalg.norm(b)

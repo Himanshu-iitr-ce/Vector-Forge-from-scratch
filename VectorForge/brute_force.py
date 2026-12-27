@@ -38,7 +38,7 @@ def search(store,query, k = 1, strategy = "cosine"):
 
     func = available_metrics[strategy]
     search_scores ={}
-    for db_dict in db_dicts:   
+    for id,db_dict in db_dicts.items():   
         score = func(query,db_dict["vector"])
         search_scores[db_dict["id"]] = score
 

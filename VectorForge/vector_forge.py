@@ -6,18 +6,21 @@ from pathlib import Path
 
 class VectorStore:
 
-    def __init__(self, dimensions, folderPath = "Vector_database", filePath = "vector_storage.json"):
-        self.dimensions = dimensions
+    def __init__(self, dimensions = None, folderPath = "Vector_database", filePath = "vector_storage.json"):
         self.vectors = {}
         self.folderPath = Path(folderPath)
         self.filepath = self.folderPath/ filePath 
-
+        self.dimensions = dimensions
         self.folderPath.mkdir(parents=True, exist_ok= True)
 
         if not self.filepath.exists():
             self._save()
 
         self._load()
+
+        if self.dimensions is None and self.vectors:
+            first_vector = next(iter(self.vectors.values()))
+            self.dimensions = len(first_vector)
 
     def _load(self):
         if self.filepath.exists():
@@ -86,10 +89,7 @@ class VectorStore:
         return vectors
 
     def get_all(self):
-        result = []
-        for id, item in self.vectors.items():
-            result.append(item)
-        return result
+        return self.vectors
 
 
     def delete(self, vector_id, save = True):
