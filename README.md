@@ -1,2 +1,2 @@
 # Vector-Forge-from-scratch
-building a vector forge from scratch
+Vector Forge to store your vectors and search for similar vectors.
