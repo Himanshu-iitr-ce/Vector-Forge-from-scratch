@@ -1,0 +1,41 @@
+
+{
+  "dimension": 4,
+  "valid_vectors": [
+    {"id": "A", "vector": [1, 0, 0, 0], "metadata": {"type": "unit_x"}},
+    {"id": "B", "vector": [0, 1, 0, 0], "metadata": {"type": "unit_y"}},
+    {"id": "C", "vector": [-1, 0, 0, 0], "metadata": {"type": "opposite_x"}},
+    {"id": "D", "vector": [1, 0, 0, 0], "metadata": {"type": "identical_to_A"}},
+    {"id": "E", "vector": [1, 1, 0, 0], "metadata": {"type": "diagonal"}},
+    {"id": "F", "vector": [2, 0, 0, 0], "metadata": {"type": "scaled_x"}}
+  ],
+  "queries": [
+    {
+      "name": "identical_vector",
+      "query": [1, 0, 0, 0],
+      "expected_cosine_order": ["A", "D", "F", "E", "B", "C"]
+    },
+    {
+      "name": "opposite_vector",
+      "query": [-1, 0, 0, 0],
+      "expected_cosine_order": ["C", "B", "E", "A", "D", "F"]
+    },
+    {
+      "name": "orthogonal_vector",
+      "query": [0, 1, 0, 0],
+      "expected_cosine_order": ["B", "E", "A", "D", "C", "F"]
+    }
+  ],
+  "invalid_vectors": [
+    {"id": "wrong_dimension", "vector": [1, 2, 3]},
+    {"id": "contains_nan", "vector": [1, 2, "NaN", 4]},
+    {"id": "contains_infinity", "vector": [1, 2, "Infinity", 4]},
+    {"id": "contains_null", "vector": [1, 2, null, 4]}
+  ],
+  "duplicate_id_test": {
+    "existing_id": "A",
+    "new_vector": [5, 5, 5, 5]
+  },
+  "zero_vector": [0, 0, 0, 0],
+  "empty_dataset": []
+}

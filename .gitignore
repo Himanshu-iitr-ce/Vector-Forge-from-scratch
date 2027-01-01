@@ -1,5 +1,4 @@
-Vector_database
-test.py
-test_data.json
+Vector_database/
 __pycache__/
 *.pyc
+.venv

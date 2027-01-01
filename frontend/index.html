@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VecForge | Vector Database</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Vec<span>Forge</span></div>
+        <div class="status">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Database Offline</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">VECTOR DATABASE ENGINE</p>
+            <h1>VecForge Dashboard</h1>
+            <p>Manage vectors, build indexes and perform similarity searches.</p>
+        </section>
+
+        <!-- STAGE 1: DATABASE MANAGEMENT -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="step">01</span>
+                    <h2>Database Management</h2>
+                    <p>Manage the vectors stored in your database.</p>
+                </div>
+                <span class="tag">Stage 1</span>
+            </div>
+
+            <div class="form-group">
+                <label for="operation">Select Operation</label>
+
+                <select id="operation">
+                    <option value="add">Add Vector</option>
+                    <option value="add_multiple">Add Multiple Vectors</option>
+                    <option value="seed">Generate Random Vectors </option>
+                    <option value="search">Search Vector in Database</option>
+                    <option value="delete">Delete Vector</option>
+                    <option value="empty">Empty Database</option>
+                </select>
+            </div>
+
+            <div class="form-grid" id="seed-inputs" hidden>
+    <div class="form-group">
+        <label for="seed-count">Number of Vectors</label>
+        <input type="number" id="seed-count" value="1000" min="1" max="200000" placeholder="e.g. 1000" disabled>
+    </div>
+
+    <div class="form-group">
+        <label for="seed-dim">Dimensions</label>
+        <input type="number" id="seed-dim" value="16" min="1" max="2048" placeholder="e.g. 16" disabled>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="vector-data">Input Data</label>
+
+    <textarea
+        id="vector-data"
+        placeholder='Enter vector data or JSON here...'
+        rows="5"
+    ></textarea>
+
+    <small>
+        Input format will depend on the selected operation.
+    </small>
+</div>
+
+            <button class="btn btn-primary" id="execute-operation">
+                Execute Operation
+            </button>
+            <div id="operation-output" class="operation-output" hidden></div>
+            <div class="database-info">
+                <div class="info-item">
+                    <span>Stored Vectors</span>
+                    <strong id="vector-count">0</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Database Status</span>
+                    <strong id="database-status">Empty</strong>
+                </div>
+            </div>
+           
+<div style="margin-top: 18px;">
+    <button class="btn btn-secondary" id="toggle-browser" type="button">
+        View Stored Vectors
+    </button>
+</div>
+
+<!-- STORED VECTORS TABLE (Hidden until button is clicked) -->
+<div class="vector-browser" id="vector-browser" hidden>
+    <div class="browser-heading">
+        <h3>Stored Vectors</h3>
+        <span class="tag" id="browser-badge">0 items</span>
+    </div>
+
+    <div class="table-wrapper">
+    
+
+
+        <table class="vector-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vector Preview</th>
+                    <th>Metadata</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="vector-table-body">
+                <tr>
+                    <td colspan="4" class="empty-table">No vectors stored yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-controls">
+        <button class="btn btn-secondary" id="prev-page" type="button" disabled>
+            Previous
+        </button>
+        <span id="page-indicator" class="page-indicator">Showing 0–0 of 0</span>
+        <button class="btn btn-secondary" id="next-page" type="button" disabled>
+            Next
+        </button>
+    </div>
+</div>
+</div>
+</section>
+
+       <!-- Replace Stage 2 & Stage 3 form-grids in your index.html with these aligned fields -->
+
+<!-- STAGE 2: IVF INDEX BUILDING -->
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <span class="step">02</span>
+            <h2>Build IVF Index</h2>
+            <p>Configure and construct your inverted file index.</p>
+        </div>
+        <span class="tag">Stage 2</span>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="nlist">Nlist (Number of Clusters)</label>
+            <input type="number" id="nlist" value="2" min="1">
+        </div>
+
+        <div class="form-group">
+            <label for="tolerance">Tolerance</label>
+            <input type="number" id="tolerance" value="0.0001" step="0.0001">
+        </div>
+
+        <div class="form-group">
+            <label for="max-iter">Max Iterations</label>
+            <input type="number" id="max-iter" value="100" min="1">
+        </div>
+    </div>
+
+    <button class="btn btn-primary" id="build-index" disabled>
+        Build IVF Index
+    </button>
+
+    <p class="helper-text" id="index-status">
+        Add vectors to your database before building the index.
+    </p>
+</section>
+
+<!-- STAGE 3: VECTOR SEARCH -->
+<section class="panel disabled-panel" id="search-section">
+    <div class="section-heading">
+        <div>
+            <span class="step">03</span>
+            <h2>Vector Search</h2>
+            <p>Configure and search for similar vectors.</p>
+        </div>
+        <span class="tag">Stage 3</span>
+    </div>
+
+    <div class="form-group">
+        <label for="query-input">Query Vector</label>
+        <textarea id="query-input" placeholder="e.g. [0.12, 0.45, 0.89]" rows="3" disabled></textarea>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="search-strategy">Distance Metric</label>
+            <select id="search-strategy" disabled>
+                <option value="cosine">Cosine Similarity</option>
+                <option value="euclidean">Euclidean Distance</option>
+                <option value="dot">Dot Product</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="top-k">Top K</label>
+            <input type="number" id="top-k" value="5" min="1" disabled>
+        </div>
+
+        <div class="form-group">
+            <label for="nprobe">Nprobe</label>
+            <input type="number" id="nprobe" value="1" min="1" disabled>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" id="search-button" disabled>
+        Search Vectors
+    </button>
+
+    <div class="results-section" id="results-section">
+        <div class="results-heading">
+            <h3>Search Results</h3>
+            <span class="tag">Top-K Results</span>
+        </div>
+
+        <div id="results-container">
+            <p class="empty-message">Your search results will appear here.</p>
+        </div>
+
+        <button class="btn btn-secondary" id="clear-query" disabled>
+            Clear Query
+        </button>
+    </div>
+</section>
+
+<footer>
+    VecForge · Made with Love and Some Gemini
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+
